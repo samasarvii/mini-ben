@@ -118,7 +118,12 @@ Kurallar:
 
 Bunlardan bana bir mini karakter, sonra da dikey bir video yap. Sırayla ilerle:
 
-1. Önce eksik dosya var mı bak. Program kurman gerekiyorsa hepsini tek listede söyle, ne işe yaradıklarını yaz, bir kez onayımı al. İndirme uzun sürecekse baştan haber ver.
+1. Önce eksik dosya var mı bak. Sonra bu programlar bilgisayarımda kurulu mu kontrol et, hepsi ücretsiz:
+- Python: görselleri kesmek ve videonun karelerini çizmek için
+- Pillow, NumPy, SciPy (Python paketleri): yeşil arka planı silmek, yüzü gövdeye oturtmak için
+- FFmpeg: kareleri ve sesi birleştirip video.mp4 yapmak için
+- faster-whisper (Python paketi): sesimi yazıya dökmek için. Sadece ses dosyam varsa gerekiyor, &quot;medium&quot; modeli yaklaşık 1,5 GB indiriyor.
+Eksik olanları tek listede göster, bir kez onayımı al, sonra kendin kur. Kurulu olanlara dokunma. Başka bir program gerekiyorsa onu da aynı listeye yaz.
 2. Yeşil arka planları sil, dört yüzü ayrı ayrı kes. Saç kenarında yeşil kalmasın. Dişlerde, göz aklarında ve açık renkli kıyafetlerde delik açılmasın. Kestiklerini koyu zemin üstünde büyüterek kontrol et. Asıl dosyalarımın üstüne yazma, yenilerini &quot;parcalar&quot; klasörüne koy.
 3. Her yüzü her gövdenin boynuna oturt. Kafa normalden büyük olsun: saç dahil genişliği, gövdenin en geniş yerinin yaklaşık bir buçuk katı. Bütün kıyafetlerde kafa aynı boyda kalsın. Çene boynun üstüne biraz binsin, arada boşluk kalmasın. Dışına ince krem bir kontur ekle, çıkartma gibi dursun.
 4. Hepsini onizleme.png adında tek bir görselde göster ve dur. Ben &quot;tamam&quot; demeden videoya geçme.
@@ -148,7 +153,7 @@ Kurallar:
 - Gerçek fotoğraf gibi dursun, çizim ya da 3D olmasın.
 - Arka plan tek renk düz açık yeşil (#BFE3BF) olsun. Gölge, yazı ve çerçeve olmasın.</span></pre>
 <button class="kopya flama" id="ana-alt" type="button"><img class="sari" src="flama.webp" alt="" width="1000" height="560"><img class="yesil" src="flama-sevincli.webp" alt="" width="1000" height="560"><span>Kopyala: Yüzler</span></button></section>
-<section class="ipucu"><div><h2>Bunun için para vermem gerekiyor mu?</h2><p>Promptlar bedava. ChatGPT&#x27;nin ücretsiz planında da görsel yapılıyor ama sınırı var, dolunca ne zaman açılacağını yazıyor. Claude Code için ücretli Claude planı gerekiyor. Ses klonu için ElevenLabs&#x27;te ücretli plan gerekebilir, telefonuna okursan bedava.</p></div><div><h2>Ördek çıktıysa</h2><p>Fotoğraf eklemeyi unutmuşsundur. Sadece &quot;tatlı bir karakter yap&quot; dersen ChatGPT kafasına göre bir şey çiziyor.</p></div><div><h2>Yüzün sana benzemediyse</h2><p>Işığın yandan değil önden geldiği, gözlüksüz ve filtresiz bir fotoğraf dene. Aynı sohbete &quot;yüz hatlarımı değiştirme, fotoğraftaki kişiye daha çok benzesin&quot; yaz.</p></div><div><h2>Hangi fotoğrafı yüklemeli?</h2><p>Sadece kendi fotoğrafını kullan. Arkada başkası, kart ya da adres görünüyorsa önce kırp.</p></div></section>
+<section class="ipucu"><div><h2>Ne kurmam gerekiyor?</h2><p>Sen sadece Claude uygulamasını kuruyorsun. Kalanlar (Python, FFmpeg, sesini yazıya döken faster-whisper) 3. promptta yazıyor. Claude Code eksik olanları sana söylüyor, onaylayınca kendisi kuruyor. Bu programlar ücretsiz. Ses dosyan varsa yaklaşık 1,5 GB indirme oluyor.</p></div><div><h2>Bunun için para vermem gerekiyor mu?</h2><p>Promptlar bedava. ChatGPT&#x27;nin ücretsiz planında da görsel yapılıyor ama sınırı var, dolunca ne zaman açılacağını yazıyor. Claude Code için ücretli Claude planı gerekiyor. Ses klonu için ElevenLabs&#x27;te ücretli plan gerekebilir, telefonuna okursan bedava.</p></div><div><h2>Ördek çıktıysa</h2><p>Fotoğraf eklemeyi unutmuşsundur. Sadece &quot;tatlı bir karakter yap&quot; dersen ChatGPT kafasına göre bir şey çiziyor.</p></div><div><h2>Yüzün sana benzemediyse</h2><p>Işığın yandan değil önden geldiği, gözlüksüz ve filtresiz bir fotoğraf dene. Aynı sohbete &quot;yüz hatlarımı değiştirme, fotoğraftaki kişiye daha çok benzesin&quot; yaz.</p></div><div><h2>Hangi fotoğrafı yüklemeli?</h2><p>Sadece kendi fotoğrafını kullan. Arkada başkası, kart ya da adres görünüyorsa önce kırp.</p></div></section>
 </main>
 <footer><a href="https://www.instagram.com/tech.ai.stuff/">Instagram: @tech.ai.stuff</a></footer>
 <div id="durum" role="status" style="position:absolute;left:-9999px"></div>
