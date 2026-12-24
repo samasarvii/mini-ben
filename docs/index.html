@@ -47,6 +47,16 @@ h1{font-size:18px;line-height:1.2;font-weight:800;letter-spacing:-.01em}
 .soz{display:grid;gap:6px}
 h2{font-size:clamp(33px,9vw,56px);line-height:1.02;font-weight:800;letter-spacing:-.03em;text-wrap:balance}
 .gor{display:grid}
+.sec{border:0;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.sec legend{font-weight:800;padding:0 0 8px}
+.sec label{position:relative;display:grid;justify-items:center;gap:5px;font-size:15px;line-height:1.2;font-weight:600;cursor:pointer}
+.sec input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.secnot{margin:0}
+.secnot[hidden]{display:none}
+.sec img{display:block;width:100%;max-width:96px;height:auto;border-radius:12px;box-shadow:0 0 0 2px #fff8ec66}
+.sec :checked+img{box-shadow:0 0 0 4px var(--altin)}
+.sec label:has(:checked){color:var(--altin);font-weight:800}
+.sec label:has(:focus-visible){outline:3px solid var(--altin);outline-offset:4px;border-radius:14px}
 .gor>img{display:block;width:100%;aspect-ratio:1080/760;object-fit:cover;border-radius:18px}
 .tabela{position:relative;z-index:1;display:block;width:100%;max-width:440px;margin:-84px auto 0;color:#3d0010;transform-origin:50% 100%;transition:transform .16s cubic-bezier(.3,1.6,.5,1);filter:drop-shadow(0 7px 7px #1d000899)}
 .tabela img{display:block;width:100%;height:auto}
@@ -84,7 +94,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 @media(min-width:860px){
 header{padding-top:28px}h1{font-size:22px;text-align:center}.yol{max-width:720px;margin:14px auto 0}.yol button{font-size:15px}
 .adim{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:48px;row-gap:22px;padding-block:36px 40px;align-items:start}
-.soz{grid-column:1}.gor{grid-column:2;grid-row:1/4}.kagit{grid-column:1;padding:26px}.alt{grid-column:1}.geri{grid-column:1;justify-self:start}
+.soz{grid-column:1}.gor{grid-column:2;grid-row:1/5}.not{grid-column:1}.kagit{grid-column:1;padding:26px}.alt{grid-column:1}.geri{grid-column:1;justify-self:start}
 }
 @media(prefers-reduced-motion:reduce){.js .acik,.zipla{animation:none}.tabela{transition:none}}
 </style>
@@ -131,9 +141,21 @@ Kurallar:
 <div class="gor"><img src="klasor.jpg" alt="Bir klasörün içinde yuzler.png, govde-1.png ve govde-2.png" loading=lazy><button class="tabela" type="button"><img class="sari" src="tabela.webp" alt="" width="1000" height="560"><img class="yesil" src="tabela-sevincli.webp" alt="" width="1000" height="560"><span>Klasörüm hazır</span></button><div class="ek"><button class="yazi gonder" type="button">Linki bilgisayarıma gönder</button></div></div>
 <div class="kagit"><h3>Klasörü hazırla</h3><ol class="sira"><li><div>Görselleri yeni bir klasöre koy, adlarını yap: <code>yuzler.png</code>, <code>govde-1.png</code>, <code>govde-2.png</code></div></li><li><div>Sesin olsun istersen metnini telefonunun ses kaydına oku, <code>ses.m4a</code> adıyla aynı klasöre koy. Ses yoksa video yazılı ve sessiz oluyor.</div></li></ol><div class="prog"><h3>Sen kuruyorsun</h3><ul><li><b><a href="https://claude.com/download" target="_blank" rel="noopener">Claude uygulaması</a></b>Videoyu yapan bu. Ücretli Claude planı gerekiyor.</li></ul></div><div class="prog"><h3>Claude kuruyor, sen sadece onaylıyorsun</h3><ul><li><b>Python</b>Görselleri kesiyor, videonun karelerini çiziyor.</li><li><b>Pillow, NumPy, SciPy</b>Yeşil arka planı siliyor, yüzü gövdeye oturtuyor.</li><li><b>FFmpeg</b>Kareleri ve sesi birleştirip videoyu kaydediyor.</li><li><b>faster-whisper</b>Sesini yazıya döküyor. Sadece ses koyduysan gerekiyor, yaklaşık 1,5 GB indiriyor.</li></ul></div></div>
 <button class="yazi geri" type="button">Önceki adım</button></section>
-<section class="adim"><div class="soz"><h2 tabindex="-1">Videonu yaptır</h2><p>Son prompt parçaları birleştirip videoya çeviriyor.</p></div>
-<div class="gor"><img src="kurgu.jpg" alt="Dört farklı kıyafetle yan yana duran mini karakter" loading=lazy><button class="tabela" type="button"><img class="sari" src="tabela.webp" alt="" width="1000" height="560"><img class="yesil" src="tabela-sevincli.webp" alt="" width="1000" height="560"><span>Promptu kopyala</span></button><div class="ek"><button class="yazi tekrar" type="button" hidden>Tekrar kopyala</button></div></div>
-<div class="kagit"><h3>Kopyaladıktan sonra</h3><ol class="sira"><li><div>Claude uygulamasında Code sekmesini aç, klasörünü seç.</div></li><li><div>Promptu yapıştır. Renkleri değiştirmek istersen en alttaki iki satırı değiştir.</div></li><li><div>Eksik programları gösterince onayla.</div></li><li><div>Önce önizleme gösteriyor. Beğenirsen &quot;tamam&quot; yaz, videoya başlasın.</div></li></ol></div>
+<section class="adim"><div class="soz"><h2 tabindex="-1">Videonu yaptır</h2><p>Stilini seç, son promptu kopyala.</p><fieldset class="sec"><legend>Hangi stilde olsun?</legend><label><input type="radio" name="secim" data-metin="Videonun stili: bana özel. Klasörde brand.md varsa önce onu oku, renkleri, yazı tiplerini ve kuralları oradan al, 4. adımdaki önizlemeyi de o stilde yap. brand.md yoksa önizlemeyi onaylayınca bana tek tek sor: hangi renkler, nasıl bir yazı tipi, nasıl bir his (sakin, komik, şık), beğendiğim bir örnek görsel var mı. Cevaplarıma göre aynı sahneyi üç farklı stilde çiz, stiller.png adında tek görselde göster. Ben birini seçmeden videoya geçme." data-medya="stil-kendi.jpg" checked><img src="stil-0.webp" alt="" width="192" height="160">Senin</label><label><input type="radio" name="secim" data-metin="Videonun stili: Kadife. Koyu, dokulu, dergi gibi.
+- Zemin: bordo kadife kumaş dokusu (#640017), sahneden sahneye hafifçe değişsin.
+- Yazılar krem (#EFEFC9). Başlıkta tek bir kelime italik ve altın rengi (#F6D98E).
+- Başlık fontu Bodoni Moda 800, altyazı fontu Archivo 600, ikisi de Google Fonts&#x27;ta ücretsiz. Bodoni&#x27;nin ince çizgileri küçük ekranda kaybolmasın.
+- Beyaz, siyah, neon ve yazının arkasına kutu yok." data-medya="stil-kadife.jpg"><img src="stil-1.webp" alt="" width="192" height="160">Kadife</label><label><input type="radio" name="secim" data-metin="Videonun stili: Afiş. Düz renk, dev harf.
+- Zemin her sahnede değişsin: domates #FF4A26, pembe #FFC2DD, limon #E9F56B, orman #0C3B2E. Arka arkaya iki sahne aynı renk olmasın.
+- Yazılar orman rengi, sadece orman zeminde pembe.
+- Font Bricolage Grotesque 800, Google Fonts&#x27;ta ücretsiz. Başlık çok büyük ve sola yaslı.
+- Gölge, renk geçişi ve doku yok." data-medya="stil-afis.jpg"><img src="stil-2.webp" alt="" width="192" height="160">Afiş</label><label><input type="radio" name="secim" data-metin="Videonun stili: Fiş. Market fişi gibi, biraz şakacı.
+- Zemin buz mavisi (#9DB4C0). Yukarıdan sarkan, altı tırtıklı bir fiş kâğıdı (#FBFCFA) olsun. Başlık ve altyazı fişin üstünde dursun, karakter altında kalsın.
+- Yazılar koyu gri (#22262B). Tek font: Martian Mono, Google Fonts&#x27;ta ücretsiz.
+- Son sahnede fişe eğik, kırmızı (#D4372C) bir damga vurulsun, yazının üstüne binmesin.
+- Gerçek mağaza adı, logo ve uydurma fiyat yok." data-medya="stil-fis.jpg"><img src="stil-3.webp" alt="" width="192" height="160">Fiş</label></fieldset></div>
+<div class="gor"><img src="stil-kendi.jpg" alt="Mini karakterin seçilen stildeki örnek görüntüsü" loading=lazy><button class="tabela" type="button"><img class="sari" src="tabela.webp" alt="" width="1000" height="560"><img class="yesil" src="tabela-sevincli.webp" alt="" width="1000" height="560"><span>Promptu kopyala</span></button><div class="ek"><button class="yazi tekrar" type="button" hidden>Tekrar kopyala</button></div></div>
+<div class="not"><p class="secnot" data-i="0">Kendi stilini Claude&#x27;a öğretmek için <a href="https://samasarvii.github.io/claude-edit/" target="_blank" rel="noopener">video edit rehberimdeki</a> 1. ve 2. promptu yap. Çıkan <code>brand.md</code> dosyasını bu klasöre koy. Yapmazsan Claude sana sorup üç örnek çiziyor.</p><p class="secnot" data-i="1" hidden>Bordo kadife, krem ve altın yazı. Benim videolarımın stili.</p><p class="secnot" data-i="2" hidden>Düz canlı renkler, kocaman yazılar.</p><p class="secnot" data-i="3" hidden>Market fişi gibi, biraz şakacı.</p></div><div class="kagit"><h3>Kopyaladıktan sonra</h3><ol class="sira"><li><div>Claude uygulamasında Code sekmesini aç, klasörünü seç.</div></li><li><div>Promptu yapıştır. Seçtiğin stil promptun sonuna eklendi.</div></li><li><div>Eksik programları gösterince onayla.</div></li><li><div>Önce önizleme gösteriyor. Beğenirsen &quot;tamam&quot; yaz, videoya başlasın.</div></li></ol></div>
 <div class="alt"><details><summary>Promptu gör</summary><pre>Bu klasörde kağıt bebek tarzı bir mini karakter için görseller var:
 - yuzler.png: aynı kişinin dört ifadesi, 2x2 düzende: mutlu, şaşkın, uykulu, üzgün
 - govde- ile başlayan dosyalar: farklı kıyafetlerde başsız gövdeler
@@ -154,8 +176,7 @@ Eksik olanları tek listede göster, bir kez onayımı al, sonra kendin kur. Kur
 6. 1080x1920, 30 fps bir video kur. Her cümlede bir sahne olsun. Cümlede geçen şeyin küçük bir resmi, tam söylendiği anda karakterin yanında belirsin. Bu resimleri elimdeki görsellerden yap ya da kendin çiz. Karakterin ifadesi ve kıyafeti cümleye göre değişsin, karakter hafifçe kıpırdasın. En üstte 2-4 kelimelik bir başlık, hemen altında sesle aynı anda değişen kısa altyazı olsun. Türkçe harfleri destekleyen bir yazı tipi kullan. Hiçbir şey üst üste binmesin, kenardan taşmasın, ekranın en alttaki beşte biri boş kalsın.
 7. Müzik ekleme. video.mp4 olarak kaydet, sonra her sahnenin başından, ortasından ve sonundan kare alıp bak. Kaymış ya da taşmış bir şey varsa düzelt, yeniden kaydet.
 
-Zemin rengi: [bordo]
-Yazı rengi: [krem]</pre></details></div><button class="yazi geri" type="button">Önceki adım</button></section>
+<span class="secili">Videonun stili: bana özel. Klasörde brand.md varsa önce onu oku, renkleri, yazı tiplerini ve kuralları oradan al, 4. adımdaki önizlemeyi de o stilde yap. brand.md yoksa önizlemeyi onaylayınca bana tek tek sor: hangi renkler, nasıl bir yazı tipi, nasıl bir his (sakin, komik, şık), beğendiğim bir örnek görsel var mı. Cevaplarıma göre aynı sahneyi üç farklı stilde çiz, stiller.png adında tek görselde göster. Ben birini seçmeden videoya geçme.</span></pre></details></div><button class="yazi geri" type="button">Önceki adım</button></section>
 </main>
 <footer><a href="https://www.instagram.com/tech.ai.stuff/">Instagram: @tech.ai.stuff</a></footer>
 <div id="durum" role="status" style="position:absolute;left:-9999px"></div>
@@ -199,6 +220,10 @@ A.forEach((a,i)=>{
   };
   t.addEventListener('click',()=>{if(mesgul)return;pre&&!(t.dataset.hazir&&i<N-1)?kop():git(i+2)});
   if(tekrar)tekrar.addEventListener('click',kop);
+  a.querySelectorAll('[name=secim]').forEach((r,i)=>{
+    const sec=()=>{pre.querySelector('.secili').textContent=r.dataset.metin;a.querySelector('.gor>img').src=r.dataset.medya;a.querySelectorAll('.secnot').forEach(n=>n.hidden=+n.dataset.i!==i);delete t.dataset.hazir;tekrar.hidden=true;if(!mesgul)s.textContent=ilk};
+    r.addEventListener('change',sec);if(r.checked)sec(); // geri donunce tarayici secimi hatirlayabilir
+  });
   const g=a.querySelector('.geri');if(g)g.addEventListener('click',()=>git(i));
   const l=a.querySelector('.gonder');if(l)l.addEventListener('click',async()=>{
     const u=ADRES+'#adim-'+(i+1);
