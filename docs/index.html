@@ -3,93 +3,104 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Mini halini yap: 3 prompt</title>
-<meta name="description" content="Üç prompt, sırayla. İlk ikisi ChatGPT&#x27;ye, üçüncüsü Claude Code&#x27;a. Kurs yok, hepsi burada.">
-<meta property="og:title" content="Mini halini yap: 3 prompt">
-<meta property="og:description" content="Üç prompt, sırayla. İlk ikisi ChatGPT&#x27;ye, üçüncüsü Claude Code&#x27;a. Kurs yok, hepsi burada.">
+<title>Mini halini yap: 5 adım</title>
+<meta name="claude:search" content="Kendi fotoğrafından kağıt bebek tarzı bir mini karakter ve video yapmak için beş adım. Promptlar tek dokunuşla kopyalanıyor. Kurs yok, promptlar bedava.">
+<meta name="description" content="Kendi fotoğrafından kağıt bebek tarzı bir mini karakter ve video yapmak için beş adım. Promptlar tek dokunuşla kopyalanıyor. Kurs yok, promptlar bedava.">
+<meta property="og:title" content="Mini halini yap: 5 adım">
+<meta property="og:description" content="Kendi fotoğrafından kağıt bebek tarzı bir mini karakter ve video yapmak için beş adım. Promptlar tek dokunuşla kopyalanıyor. Kurs yok, promptlar bedava.">
 <meta property="og:image" content="https://samasarvii.github.io/mini-ben/paylas.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#3d0010">
 <link rel="icon" href="robot.webp">
-<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bordo:#640017;--zeytin:#4b5a17;--altin:#e3b85c;--krem:#fff8ec}
+:root{color-scheme:dark;--bordo:#640017;--zeytin:#4b5a17;--altin:#e3b85c;--krem:#fff8ec;--koyu:#2b0009}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth}
 body{margin:0;background:#3d0010;color:var(--krem);font:17px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
 body::before{content:'';position:fixed;inset:0;z-index:-1;background:url(kadife.jpg) center/cover}
-main,footer{max-width:1120px;margin:auto;padding-inline:max(18px,env(safe-area-inset-left))}
-h1,h2,p,ol{margin:0}
-h1{font-size:clamp(38px,11vw,76px);line-height:1;font-weight:800;letter-spacing:-.035em}
-h2{font-size:clamp(26px,5vw,36px);line-height:1.1;font-weight:800;letter-spacing:-.02em}
+h1,h2,h3,p,ol,ul{margin:0}ol,ul{padding:0;list-style:none}
 [hidden]{display:none!important}
 a{color:var(--altin);text-underline-offset:3px}
-button{font:800 19px/1.2 Archivo,system-ui,sans-serif;cursor:pointer;border:0;border-radius:16px;min-height:60px;padding:16px 22px;text-align:center;text-decoration:none;display:grid;place-content:center}
-:focus-visible{outline:3px solid var(--altin);outline-offset:3px}
-.ust{display:grid;gap:16px;padding-block:22px 40px}
-.giris{display:grid;gap:8px}
-.sahne{aspect-ratio:4/3;position:relative}
-.sahne video,.sahne img{position:absolute;inset:0;margin:auto;height:100%;object-fit:cover;border-radius:16px}
-.sahne .genis{width:100%;height:auto}
-.medyasiz .alan{margin-top:8px}
-.sec{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;background:#26000aa8;border-radius:16px;padding:6px}
-.sec label{position:relative;display:grid;place-items:center;min-height:46px;border-radius:11px;font-weight:600;cursor:pointer;text-align:center}
-.sec input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
-.sec label:has(:checked){background:var(--krem);color:var(--bordo)}
-.secbas{font-size:22px;margin-bottom:-6px}
-.logolu{gap:10px;background:none;padding:0;border-radius:0}
-.logolu label{padding:12px 4px 10px;gap:7px;border-radius:20px;background:#fff8ec24;border:2px solid #fff8ec80;font-weight:800;font-size:16px;line-height:1.1;transition:transform .16s}
-.logolu img{width:50px;height:50px;border-radius:14px;display:block;pointer-events:none}
-.logolu label:has(:checked){border-color:var(--altin);box-shadow:0 0 0 3px var(--altin)}
-.logolu label:has(:checked)::after{content:'✓';position:absolute;top:-9px;right:-5px;width:28px;height:28px;border-radius:50%;background:var(--zeytin);color:#fff;display:grid;place-items:center;font-size:16px;border:2px solid var(--krem)}
-.logolu label:active{transform:scale(.95)}
-.sec label:has(:focus-visible){outline:3px solid var(--altin)}
-.kopya{display:grid;text-decoration:none;position:relative;background:none;padding:0;margin-inline:auto;width:100%;max-width:470px;border-radius:24px;color:#3d0010;transform-origin:50% 100%;transition:transform .16s cubic-bezier(.3,1.6,.5,1);-webkit-tap-highlight-color:transparent;filter:drop-shadow(0 7px 7px #1d000899)}
-.kopya img{display:block;width:100%;height:auto;grid-area:1/1;pointer-events:none}
-.kopya .yesil,.kopya.oldu .sari{visibility:hidden}.kopya.oldu .yesil{visibility:visible}
-.kopya span{font-weight:800;position:absolute;inset:60.5% 5% 4.5%;display:grid;place-content:center;font-size:clamp(23px,7.4vw,34px);line-height:1.05;letter-spacing:-.025em}
-.flama span{inset:60% 13% 14% 25%;font-size:clamp(17px,5.4vw,25px)}
-.kopya.oldu{color:#fff;animation:zipla .55s ease-out}
-@keyframes zipla{0%{transform:scale(.95)}35%{transform:translateY(-14px) rotate(-1.5deg)}65%{transform:translateY(0) rotate(1deg)}82%{transform:translateY(-4px)}100%{transform:none}}
-.kopya.uzun span{font-size:17px}
-@media(hover:hover){.kopya:hover{transform:translateY(-4px) rotate(-.8deg)}}
-.kopya:active{transform:scale(.95)}
-.alan{position:relative;z-index:1;margin-top:-76px}
-.adim{background:var(--krem);color:#2b0009;border-radius:24px;padding:26px 22px;position:relative}
-.adim ol{padding:0;margin-top:18px;list-style:none;counter-reset:a;display:grid;gap:18px}
-.adim li{counter-increment:a;display:grid;grid-template-columns:40px 1fr;gap:12px}
-.adim li::before{content:counter(a);width:40px;height:40px;border-radius:50%;background:var(--bordo);color:#fff;font-weight:800;display:grid;place-items:center}
-.adim b{display:block}
-.adim a{color:var(--bordo)}
-.adim .claude{position:relative;display:block;max-width:430px;margin:24px auto 0;color:#2b0009;text-decoration:none;border-radius:20px;transition:transform .16s cubic-bezier(.3,1.6,.5,1);-webkit-tap-highlight-color:transparent;filter:drop-shadow(0 6px 6px #3d001055)}
-.claude img{display:block;width:100%;height:auto}
-.claude span{position:absolute;inset:40.1% 32.5% 20.6% 6%;display:grid;place-content:center;font-weight:800;font-size:clamp(21px,6.7vw,32px);line-height:1;letter-spacing:-.03em;white-space:nowrap}
-@media(hover:hover){.claude:hover{transform:translateY(-4px) rotate(.8deg)}}
-.claude:active{transform:scale(.95)}
-.metin{padding-block:44px;display:grid;gap:16px}
-pre{margin:0;background:#26000ad9;border-radius:20px;padding:22px 20px;white-space:pre-wrap;overflow-wrap:anywhere;font:16px/1.6 Archivo,system-ui,sans-serif;user-select:text;-webkit-user-select:text}
-.ipucu{display:grid;gap:22px;padding-bottom:44px}
-.ipucu h2{font-size:22px;margin-bottom:6px}
-footer{padding-block:24px 40px;border-top:1px solid #ffffff30;display:flex;flex-wrap:wrap;gap:8px 24px}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--altin);outline-offset:3px;border-radius:8px}
+h2:focus{outline:0}
+header,main,footer{max-width:1040px;margin:auto;padding-inline:max(18px,env(safe-area-inset-left))}
+header{padding-top:16px}
+h1{font-size:18px;line-height:1.2;font-weight:800;letter-spacing:-.01em}
+/* yol: iplikle bagli rozetler */
+.yol{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);position:relative;margin-top:10px}
+.yol::before{content:'';position:absolute;top:27px;left:10%;right:10%;border-top:3px dashed #e3b85c99}
+.yol button{position:relative;display:grid;justify-items:center;gap:4px;font-size:13px;line-height:1.2;font-weight:600;min-height:78px}
+.yol i{display:grid;place-items:center;height:56px}
+.yol img{grid-area:1/1;width:42px;height:42px;display:block;border-radius:50%;box-shadow:0 0 0 4px #4a0013}
+.yol .altin{visibility:hidden;width:56px;height:56px}
+.yol [aria-current] .altin{visibility:visible}.yol [aria-current] .kahve{visibility:hidden}
+.yol [aria-current]{color:var(--altin);font-weight:800}
+.yol .gecti i::after{content:'✓';grid-area:1/1;z-index:1;width:42px;height:42px;border-radius:50%;background:var(--zeytin);border:2px solid var(--krem);display:grid;place-items:center;font-size:20px;font-weight:800}
+.yol .gecti[aria-current] i::after{display:none}
+/* tek adim */
+.adim{display:grid;gap:16px;padding-block:18px 28px}
+.js .adim:not(.acik){display:none}
+.js .acik{animation:gel .3s ease-out}
+@keyframes gel{from{transform:translateX(18px)}}
+.soz{display:grid;gap:6px}
+h2{font-size:clamp(33px,9vw,56px);line-height:1.02;font-weight:800;letter-spacing:-.03em;text-wrap:balance}
+.gor{display:grid}
+.gor>img{display:block;width:100%;aspect-ratio:1080/760;object-fit:cover;border-radius:18px}
+.tabela{position:relative;z-index:1;display:block;width:100%;max-width:440px;margin:-84px auto 0;color:#3d0010;transform-origin:50% 100%;transition:transform .16s cubic-bezier(.3,1.6,.5,1);filter:drop-shadow(0 7px 7px #1d000899)}
+.tabela img{display:block;width:100%;height:auto}
+.tabela .yesil{position:absolute;inset:0;visibility:hidden}
+.tabela span{position:absolute;inset:60.5% 5% 4.5%;display:grid;place-content:center;font-size:clamp(23px,7.4vw,32px);line-height:1.05;font-weight:800;letter-spacing:-.025em}
+.oldu{color:#fff}.oldu .sari{visibility:hidden}.oldu .yesil{visibility:visible}
+.zipla{animation:zipla .55s ease-out}
+.uzun span{font-size:18px}
+@keyframes zipla{0%{transform:scale(.95)}35%{transform:translateY(-14px) rotate(-1.5deg)}65%{transform:translateY(0) rotate(1deg)}100%{transform:none}}
+@media(hover:hover){.tabela:hover{transform:translateY(-4px) rotate(-.8deg)}}
+.tabela:active{transform:scale(.95)}
+.ek{display:flex;justify-content:center;margin-top:2px}
+.yazi{min-height:44px;padding:0 8px;color:var(--altin);font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.kagit{background:var(--krem);color:var(--koyu);border-radius:22px;padding:20px 20px 22px}
+.kagit a{color:var(--bordo);font-weight:600}
+h3{font-size:20px;line-height:1.2;font-weight:800;letter-spacing:-.01em}
+.sira{counter-reset:a;display:grid;gap:12px;margin-top:12px}
+.sira li{counter-increment:a;display:grid;grid-template-columns:30px 1fr;gap:12px}
+.sira li::before{content:counter(a);width:30px;height:30px;border-radius:50%;background:var(--bordo);color:#fff;font-weight:800;font-size:15px;display:grid;place-items:center;margin-top:-2px}
+.prog{margin-top:20px}.prog li{padding:11px 0;border-top:1px dashed #64001766}.prog ul{margin-top:10px}
+.prog li:last-child{padding-bottom:0}.prog b{display:block;font-weight:800}
+code{font:600 15px/1.3 ui-monospace,Consolas,monospace;background:#64001714;border-radius:6px;padding:2px 6px;white-space:nowrap}
+details{border-top:1px solid #ffffff30}
+.alt{display:grid}.alt details:last-of-type{border-bottom:1px solid #ffffff30}
+summary{min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:800;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:'+';font-size:26px;line-height:1;color:var(--altin)}
+[open]>summary::after{content:'−'}
+details p{padding-bottom:16px;max-width:62ch}
+pre{margin:0 0 18px;background:#26000ad9;border-radius:18px;padding:18px;white-space:pre-wrap;overflow-wrap:anywhere;font:16px/1.6 Archivo,system-ui,sans-serif;user-select:text;-webkit-user-select:text}
+@media(hover:hover) and (pointer:fine){.gonder{display:none}}
+.geri{justify-self:center;margin-top:8px}
+footer{padding-block:12px 32px;display:flex;flex-wrap:wrap;gap:4px 24px}
 footer a{display:inline-flex;align-items:center;min-height:44px}
 @media(min-width:860px){
-.medyasiz{grid-template-columns:minmax(0,560px)!important;justify-content:center;text-align:center}
-.ust{grid-template-columns:5fr 6fr;grid-template-rows:1fr auto auto auto 1fr;column-gap:52px;align-items:start;padding-block:56px 76px}
-.giris{grid-row:2}.sec{grid-row:3}.sec{grid-column:1}.secbas{grid-row:3;grid-column:1}.secbas~.sec{margin-top:42px}.ust:has(.secbas) h1{font-size:54px}.alan{grid-row:4;margin-top:0}.sahne{grid-column:2;grid-row:1/6;align-self:center}
-.adim{padding:38px}.adim ol{grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px}
-.ipucu{grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:36px}
+header{padding-top:28px}h1{font-size:22px;text-align:center}.yol{max-width:720px;margin:14px auto 0}.yol button{font-size:15px}
+.adim{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:48px;row-gap:22px;padding-block:36px 40px;align-items:start}
+.soz{grid-column:1}.gor{grid-column:2;grid-row:1/4}.kagit{grid-column:1;padding:26px}.alt{grid-column:1}.geri{grid-column:1;justify-self:start}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.kopya,.kopya.oldu,.adim .claude{transition:none;animation:none}}
+@media(prefers-reduced-motion:reduce){.js .acik,.zipla{animation:none}.tabela{transition:none}}
 </style>
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
+<header><h1>Kendi mini halini yap</h1><nav class="yol" aria-label="Adımlar"><button type="button"><i><img class="kahve" src="1-kahve.webp" alt="" width="120" height="120"><img class="altin" src="1-altin.webp" alt="" width="120" height="120"></i><span>Fotoğraf</span></button><button type="button"><i><img class="kahve" src="2-kahve.webp" alt="" width="120" height="120"><img class="altin" src="2-altin.webp" alt="" width="120" height="120"></i><span>Yüz</span></button><button type="button"><i><img class="kahve" src="3-kahve.webp" alt="" width="120" height="120"><img class="altin" src="3-altin.webp" alt="" width="120" height="120"></i><span>Kıyafet</span></button><button type="button"><i><img class="kahve" src="4-kahve.webp" alt="" width="120" height="120"><img class="altin" src="4-altin.webp" alt="" width="120" height="120"></i><span>Bilgisayar</span></button><button type="button"><i><img class="kahve" src="5-kahve.webp" alt="" width="120" height="120"><img class="altin" src="5-altin.webp" alt="" width="120" height="120"></i><span>Video</span></button></nav></header>
 <main>
-<section class="ust">
-  <div class="giris"><h1>Kendi mini halini yap</h1><p>Üç prompt, sırayla. İlk ikisi ChatGPT&#x27;ye, üçüncüsü Claude Code&#x27;a. Kurs yok, hepsi burada.</p></div>
-  <h2 class="secbas">Sırayla kopyala</h2>
-  <div class="sec logolu" role="radiogroup" aria-label="Hangi adım"><label><input type="radio" name="secim" id="secim-0" value="0" data-metin="Sana yüzümün net göründüğü bir fotoğrafımı ekledim. Bu kişiyi değiştirmeden dört farklı yüz ifadesi üret.
+<section class="adim"><div class="soz"><h2 tabindex="-1">Fotoğraflarını seç</h2><p>Bir yüz, bir de kıyafet fotoğrafı yetiyor.</p></div>
+<div class="gor"><img src="hazirlik.jpg" alt="Yan yana iki kart: yüz fotoğrafı ve boydan kıyafet fotoğrafı"><button class="tabela" type="button"><img class="sari" src="tabela.webp" alt="" width="1000" height="560"><img class="yesil" src="tabela-sevincli.webp" alt="" width="1000" height="560"><span>Fotoğraflar hazır</span></button><div class="ek"></div></div>
+<div class="kagit"><h3>Nasıl olsunlar?</h3><ol class="sira"><li><div>Yüz fotoğrafında ışık önden gelsin. Gözlük ve filtre olmasın.</div></li><li><div>Kıyafet fotoğrafı boydan olsun. Birkaç kıyafet istersen her biri için ayrı fotoğraf seç.</div></li><li><div>Arkada başkası, kart ya da adres görünüyorsa önce kırp.</div></li></ol></div>
+<div class="alt"><details><summary>Bunun için para vermem gerekiyor mu?</summary><p>Promptlar bedava. ChatGPT&#x27;nin ücretsiz planında da görsel yapılıyor ama sınırı var, dolunca ne zaman açılacağını yazıyor. Claude Code için ücretli Claude planı gerekiyor. Diğer programlar ücretsiz.</p></details></div></section>
+<section class="adim"><div class="soz"><h2 tabindex="-1">Yüzlerini yaptır</h2><p>ChatGPT tek fotoğrafından dört ifade çıkarıyor.</p></div>
+<div class="gor"><img src="yuzler.jpg" alt="Aynı kişinin dört ifadesi: mutlu, şaşkın, uykulu, üzgün" loading=lazy><button class="tabela" type="button"><img class="sari" src="tabela.webp" alt="" width="1000" height="560"><img class="yesil" src="tabela-sevincli.webp" alt="" width="1000" height="560"><span>Promptu kopyala</span></button><div class="ek"><button class="yazi tekrar" type="button" hidden>Tekrar kopyala</button></div></div>
+<div class="kagit"><h3>Kopyaladıktan sonra</h3><ol class="sira"><li><div><a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT&#x27;yi aç</a>, yüz fotoğrafını ekle.</div></li><li><div>Promptu yapıştır, gönder.</div></li><li><div>Çıkan görseli indir, buraya dön.</div></li></ol></div>
+<div class="alt"><details><summary>Promptu gör</summary><pre>Sana yüzümün net göründüğü bir fotoğrafımı ekledim. Bu kişiyi değiştirmeden dört farklı yüz ifadesi üret.
 
 Tek bir kare görsel yap, 2x2 düzende dört kafa olsun:
 1. mutlu, gülüyor
@@ -102,7 +113,11 @@ Kurallar:
 - Sadece kafa ve saç olsun. Boyun, omuz ve kıyafet görünmesin.
 - Hepsi karşıya baksın ve aynı büyüklükte olsun. Aralarında geniş boşluk kalsın, hiçbiri kenara değmesin.
 - Gerçek fotoğraf gibi dursun, çizim ya da 3D olmasın.
-- Arka plan tek renk düz açık yeşil (#BFE3BF) olsun. Gölge, yazı ve çerçeve olmasın." data-yazi="Kopyala: Yüzler" checked><img src="logo-0.webp" alt="" width="160" height="160">1. Yüzler</label><label><input type="radio" name="secim" id="secim-1" value="1" data-metin="Sana giydiğim bir kıyafetin fotoğrafını ekledim. Bu kıyafetle kağıt bebek kolajı için başsız bir gövde üret.
+- Arka plan tek renk düz açık yeşil (#BFE3BF) olsun. Gölge, yazı ve çerçeve olmasın.</pre></details><details><summary>Sana benzemediyse</summary><p>Işığın önden geldiği, gözlüksüz ve filtresiz başka bir fotoğraf dene. Aynı sohbete &quot;yüz hatlarımı değiştirme, fotoğraftaki kişiye daha çok benzesin&quot; yaz.</p></details><details><summary>Ördek çıktıysa</summary><p>Fotoğraf eklemeyi unutmuşsundur. Sadece &quot;tatlı bir karakter yap&quot; dersen ChatGPT kafasına göre bir şey çiziyor.</p></details></div><button class="yazi geri" type="button">Önceki adım</button></section>
+<section class="adim"><div class="soz"><h2 tabindex="-1">Kıyafetini giydir</h2><p>Kıyafet fotoğrafın başsız bir gövdeye dönüyor. Kulağa tuhaf geliyor, biliyorum.</p></div>
+<div class="gor"><img src="govdeler.jpg" alt="Solda kıyafet fotoğrafı, sağda ondan yapılmış başsız gövde" loading=lazy><button class="tabela" type="button"><img class="sari" src="tabela.webp" alt="" width="1000" height="560"><img class="yesil" src="tabela-sevincli.webp" alt="" width="1000" height="560"><span>Promptu kopyala</span></button><div class="ek"><button class="yazi tekrar" type="button" hidden>Tekrar kopyala</button></div></div>
+<div class="kagit"><h3>Kopyaladıktan sonra</h3><ol class="sira"><li><div>ChatGPT&#x27;de yeni sohbet aç, kıyafet fotoğrafını ekle.</div></li><li><div>Promptu yapıştır, gönder. Pozu değiştirmek istersen köşeli parantezin içini yaz.</div></li><li><div>Çıkan görseli indir. Her kıyafet için aynısını tekrarla.</div></li></ol></div>
+<div class="alt"><details><summary>Promptu gör</summary><pre>Sana giydiğim bir kıyafetin fotoğrafını ekledim. Bu kıyafetle kağıt bebek kolajı için başsız bir gövde üret.
 
 Kurallar:
 - Kıyafet birebir aynı kalsın: aynı parçalar, renkler, kumaşlar, desenler ve aksesuarlar.
@@ -111,7 +126,15 @@ Kurallar:
 - Boyundan ayakkabılara kadar tam boy, karşıdan görünsün. Dört yanında boşluk kalsın.
 - Poz: [bir eli belinde]
 - Gerçek fotoğraf gibi dursun, kenarları net olsun, beyaz gün ışığı kullan.
-- Arka plan tek renk düz açık yeşil (#BFE3BF) olsun. Zemin, gölge, yazı ve logo olmasın." data-yazi="Kopyala: Gövdeler"><img src="logo-1.webp" alt="" width="160" height="160">2. Gövdeler</label><label><input type="radio" name="secim" id="secim-2" value="2" data-metin="Bu klasörde kağıt bebek tarzı bir mini karakter için görseller var:
+- Arka plan tek renk düz açık yeşil (#BFE3BF) olsun. Zemin, gölge, yazı ve logo olmasın.</pre></details></div><button class="yazi geri" type="button">Önceki adım</button></section>
+<section class="adim"><div class="soz"><h2 tabindex="-1">Bilgisayara geç</h2><p>Buradan sonrası bilgisayarda. Her şeyi tek bir klasöre koyuyorsun.</p></div>
+<div class="gor"><img src="klasor.jpg" alt="Bir klasörün içinde yuzler.png, govde-1.png ve govde-2.png" loading=lazy><button class="tabela" type="button"><img class="sari" src="tabela.webp" alt="" width="1000" height="560"><img class="yesil" src="tabela-sevincli.webp" alt="" width="1000" height="560"><span>Klasörüm hazır</span></button><div class="ek"><button class="yazi gonder" type="button">Linki bilgisayarıma gönder</button></div></div>
+<div class="kagit"><h3>Klasörü hazırla</h3><ol class="sira"><li><div>Görselleri yeni bir klasöre koy, adlarını yap: <code>yuzler.png</code>, <code>govde-1.png</code>, <code>govde-2.png</code></div></li><li><div>Sesin olsun istersen metnini telefonunun ses kaydına oku, <code>ses.m4a</code> adıyla aynı klasöre koy. Ses yoksa video yazılı ve sessiz oluyor.</div></li></ol><div class="prog"><h3>Sen kuruyorsun</h3><ul><li><b><a href="https://claude.com/download" target="_blank" rel="noopener">Claude uygulaması</a></b>Videoyu yapan bu. Ücretli Claude planı gerekiyor.</li></ul></div><div class="prog"><h3>Claude kuruyor, sen sadece onaylıyorsun</h3><ul><li><b>Python</b>Görselleri kesiyor, videonun karelerini çiziyor.</li><li><b>Pillow, NumPy, SciPy</b>Yeşil arka planı siliyor, yüzü gövdeye oturtuyor.</li><li><b>FFmpeg</b>Kareleri ve sesi birleştirip videoyu kaydediyor.</li><li><b>faster-whisper</b>Sesini yazıya döküyor. Sadece ses koyduysan gerekiyor, yaklaşık 1,5 GB indiriyor.</li></ul></div></div>
+<button class="yazi geri" type="button">Önceki adım</button></section>
+<section class="adim"><div class="soz"><h2 tabindex="-1">Videonu yaptır</h2><p>Son prompt parçaları birleştirip videoya çeviriyor.</p></div>
+<div class="gor"><img src="kurgu.jpg" alt="Dört farklı kıyafetle yan yana duran mini karakter" loading=lazy><button class="tabela" type="button"><img class="sari" src="tabela.webp" alt="" width="1000" height="560"><img class="yesil" src="tabela-sevincli.webp" alt="" width="1000" height="560"><span>Promptu kopyala</span></button><div class="ek"><button class="yazi tekrar" type="button" hidden>Tekrar kopyala</button></div></div>
+<div class="kagit"><h3>Kopyaladıktan sonra</h3><ol class="sira"><li><div>Claude uygulamasında Code sekmesini aç, klasörünü seç.</div></li><li><div>Promptu yapıştır. Renkleri değiştirmek istersen en alttaki iki satırı değiştir.</div></li><li><div>Eksik programları gösterince onayla.</div></li><li><div>Önce önizleme gösteriyor. Beğenirsen &quot;tamam&quot; yaz, videoya başlasın.</div></li></ol></div>
+<div class="alt"><details><summary>Promptu gör</summary><pre>Bu klasörde kağıt bebek tarzı bir mini karakter için görseller var:
 - yuzler.png: aynı kişinin dört ifadesi, 2x2 düzende: mutlu, şaşkın, uykulu, üzgün
 - govde- ile başlayan dosyalar: farklı kıyafetlerde başsız gövdeler
 - varsa adı ses ile başlayan dosya: videonun seslendirmesi
@@ -122,57 +145,36 @@ Bunlardan bana bir mini karakter, sonra da dikey bir video yap. Sırayla ilerle:
 - Python: görselleri kesmek ve videonun karelerini çizmek için
 - Pillow, NumPy, SciPy (Python paketleri): yeşil arka planı silmek, yüzü gövdeye oturtmak için
 - FFmpeg: kareleri ve sesi birleştirip video.mp4 yapmak için
-- faster-whisper (Python paketi): sesimi yazıya dökmek için. Sadece ses dosyam varsa gerekiyor, &quot;medium&quot; modeli yaklaşık 1,5 GB indiriyor.
+- faster-whisper (Python paketi): sesimi yazıya dökmek için. Sadece ses dosyam varsa gerekiyor, "medium" modeli yaklaşık 1,5 GB indiriyor.
 Eksik olanları tek listede göster, bir kez onayımı al, sonra kendin kur. Kurulu olanlara dokunma. Başka bir program gerekiyorsa onu da aynı listeye yaz.
-2. Yeşil arka planları sil, dört yüzü ayrı ayrı kes. Saç kenarında yeşil kalmasın. Dişlerde, göz aklarında ve açık renkli kıyafetlerde delik açılmasın. Kestiklerini koyu zemin üstünde büyüterek kontrol et. Asıl dosyalarımın üstüne yazma, yenilerini &quot;parcalar&quot; klasörüne koy.
+2. Yeşil arka planları sil, dört yüzü ayrı ayrı kes. Saç kenarında yeşil kalmasın. Dişlerde, göz aklarında ve açık renkli kıyafetlerde delik açılmasın. Kestiklerini koyu zemin üstünde büyüterek kontrol et. Asıl dosyalarımın üstüne yazma, yenilerini "parcalar" klasörüne koy.
 3. Her yüzü her gövdenin boynuna oturt. Kafa normalden büyük olsun: saç dahil genişliği, gövdenin en geniş yerinin yaklaşık bir buçuk katı. Bütün kıyafetlerde kafa aynı boyda kalsın. Çene boynun üstüne biraz binsin, arada boşluk kalmasın. Dışına ince krem bir kontur ekle, çıkartma gibi dursun.
-4. Hepsini onizleme.png adında tek bir görselde göster ve dur. Ben &quot;tamam&quot; demeden videoya geçme.
+4. Hepsini onizleme.png adında tek bir görselde göster ve dur. Ben "tamam" demeden videoya geçme.
 5. Ses dosyası varsa yazıya dök, yazım hatalarını düzelt, metni bana göster ve onayımı bekle. Yoksa benden bir metin iste ve videoyu sessiz yap, her cümle rahat okunacak kadar ekranda kalsın.
 6. 1080x1920, 30 fps bir video kur. Her cümlede bir sahne olsun. Cümlede geçen şeyin küçük bir resmi, tam söylendiği anda karakterin yanında belirsin. Bu resimleri elimdeki görsellerden yap ya da kendin çiz. Karakterin ifadesi ve kıyafeti cümleye göre değişsin, karakter hafifçe kıpırdasın. En üstte 2-4 kelimelik bir başlık, hemen altında sesle aynı anda değişen kısa altyazı olsun. Türkçe harfleri destekleyen bir yazı tipi kullan. Hiçbir şey üst üste binmesin, kenardan taşmasın, ekranın en alttaki beşte biri boş kalsın.
 7. Müzik ekleme. video.mp4 olarak kaydet, sonra her sahnenin başından, ortasından ve sonundan kare alıp bak. Kaymış ya da taşmış bir şey varsa düzelt, yeniden kaydet.
 
 Zemin rengi: [bordo]
-Yazı rengi: [krem]" data-yazi="Kopyala: Kurgu"><img src="logo-2.webp" alt="" width="160" height="160">3. Kurgu</label></div>
-  <div class="sahne"><img class="" style="aspect-ratio:1080/930" data-i="0" src="yuzler.jpg" alt="Seçtiğin promptun örnek sonucu"><img class="" style="aspect-ratio:1080/930" data-i="1" hidden src="govdeler.jpg" alt="Seçtiğin promptun örnek sonucu"><img class="" style="aspect-ratio:1080/930" data-i="2" hidden src="kurgu.jpg" alt="Seçtiğin promptun örnek sonucu"></div>
-  <div class="alan"><button class="kopya" id="ana-ust" type="button"><img class="sari" src="tabela.webp" alt="" width="1000" height="560"><img class="yesil" src="tabela-sevincli.webp" alt="" width="1000" height="560"><span>Kopyala: Yüzler</span></button></div>
-</section>
-<section class="adim"><h2>Hangi prompt nereye</h2><ol><li><div><b>ChatGPT&#x27;de yüzünü ve gövdeleri üret</b>1. promptu yüzünün net göründüğü bir fotoğrafla gönder. Sonra 2. promptu kıyafet fotoğrafınla gönder, her kıyafet için ayrı ayrı. Çıkanları indir, adlarını yuzler.png, govde-1.png, govde-2.png yap.</div></li><li><div><b>Sesini kaydet</b>Metnini telefonunun ses kaydına oku ya da ElevenLabs&#x27;teki klonuna okut. Dosyanın adı ses ile başlasın: ses.mp3 ya da ses.m4a.</div></li><li><div><b>Claude Code&#x27;a ver</b>Hepsini tek bir klasöre koy. Bilgisayarındaki Claude uygulamasında Code sekmesini aç, o klasörü seç, 3. promptu yapıştır. Önce sana önizleme gösterecek, beğenirsen &quot;tamam&quot; yaz.</div></li></ol></section>
-<section class="metin"><h2>Seçtiğin prompt</h2>
-<pre id="metin"><span class="secili">Sana yüzümün net göründüğü bir fotoğrafımı ekledim. Bu kişiyi değiştirmeden dört farklı yüz ifadesi üret.
-
-Tek bir kare görsel yap, 2x2 düzende dört kafa olsun:
-1. mutlu, gülüyor
-2. şaşkın, ağzı hafif açık
-3. uykulu, gözleri yarı kapalı
-4. üzgün
-
-Kurallar:
-- Dördünde de aynı kişi, aynı saç, aynı ışık. Yüz hatlarımı, cilt tonumu ve yaşımı değiştirme, güzelleştirme yapma.
-- Sadece kafa ve saç olsun. Boyun, omuz ve kıyafet görünmesin.
-- Hepsi karşıya baksın ve aynı büyüklükte olsun. Aralarında geniş boşluk kalsın, hiçbiri kenara değmesin.
-- Gerçek fotoğraf gibi dursun, çizim ya da 3D olmasın.
-- Arka plan tek renk düz açık yeşil (#BFE3BF) olsun. Gölge, yazı ve çerçeve olmasın.</span></pre>
-<button class="kopya flama" id="ana-alt" type="button"><img class="sari" src="flama.webp" alt="" width="1000" height="560"><img class="yesil" src="flama-sevincli.webp" alt="" width="1000" height="560"><span>Kopyala: Yüzler</span></button></section>
-<section class="ipucu"><div><h2>Ne kurmam gerekiyor?</h2><p>Sen sadece Claude uygulamasını kuruyorsun. Kalanlar (Python, FFmpeg, sesini yazıya döken faster-whisper) 3. promptta yazıyor. Claude Code eksik olanları sana söylüyor, onaylayınca kendisi kuruyor. Bu programlar ücretsiz. Ses dosyan varsa yaklaşık 1,5 GB indirme oluyor.</p></div><div><h2>Bunun için para vermem gerekiyor mu?</h2><p>Promptlar bedava. ChatGPT&#x27;nin ücretsiz planında da görsel yapılıyor ama sınırı var, dolunca ne zaman açılacağını yazıyor. Claude Code için ücretli Claude planı gerekiyor. Ses klonu için ElevenLabs&#x27;te ücretli plan gerekebilir, telefonuna okursan bedava.</p></div><div><h2>Ördek çıktıysa</h2><p>Fotoğraf eklemeyi unutmuşsundur. Sadece &quot;tatlı bir karakter yap&quot; dersen ChatGPT kafasına göre bir şey çiziyor.</p></div><div><h2>Yüzün sana benzemediyse</h2><p>Işığın yandan değil önden geldiği, gözlüksüz ve filtresiz bir fotoğraf dene. Aynı sohbete &quot;yüz hatlarımı değiştirme, fotoğraftaki kişiye daha çok benzesin&quot; yaz.</p></div><div><h2>Hangi fotoğrafı yüklemeli?</h2><p>Sadece kendi fotoğrafını kullan. Arkada başkası, kart ya da adres görünüyorsa önce kırp.</p></div></section>
+Yazı rengi: [krem]</pre></details></div><button class="yazi geri" type="button">Önceki adım</button></section>
 </main>
 <footer><a href="https://www.instagram.com/tech.ai.stuff/">Instagram: @tech.ai.stuff</a></footer>
 <div id="durum" role="status" style="position:absolute;left:-9999px"></div>
 <script>
-const YAZI="Promptu kopyala",OLDU="Kopyalandı ✓",TUR="kopya";
+const ADRES="https://samasarvii.github.io/mini-ben/",ANAHTAR="adim:https://samasarvii.github.io/mini-ben/";
 {
-const $=id=>document.getElementById(id), pre=$('metin');
-const dugmeler=[...document.querySelectorAll('.kopya')], medya=[...document.querySelectorAll('.sahne>*')];
-const sakin=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const yaz=(b,m)=>b.querySelector('span').textContent=m;
-const sifirla=()=>dugmeler.forEach(b=>{b.classList.remove('oldu','uzun');yaz(b,(document.querySelector('[name=secim]:checked')||{dataset:{}}).dataset.yazi||YAZI)});
-const oynat=m=>{if(m.play&&!sakin){const p=m.play();if(p)p.catch(()=>{})}};
-if(sakin)medya.forEach(m=>{if(m.pause){m.removeAttribute('autoplay');m.pause();m.controls=true}});
-const uygula=r=>{
-  const s=document.querySelector('.secili');if(s)s.textContent=r.dataset.metin;
-  if(medya.length>1)medya.forEach(m=>{m.hidden=m.dataset.i!==r.value;if(m.hidden){if(m.pause)m.pause()}else oynat(m)});
-  sifirla();
+const A=[...document.querySelectorAll('.adim')],Y=[...document.querySelectorAll('.yol button')],N=A.length,durum=document.getElementById('durum');
+const oku=()=>{try{return +localStorage.getItem(ANAHTAR)||0}catch(e){return 0}},sakla=n=>{try{localStorage.setItem(ANAHTAR,n)}catch(e){}};
+const adres=()=>{const n=+(location.hash.match(/^#adim-(\d+)$/)||[])[1];return n>=1&&n<=N?n:0};
+let simdi=0,en=oku();
+const ac=(n,odak)=>{
+  simdi=n;en=Math.max(en,n);sakla(en);
+  A.forEach((a,i)=>a.classList.toggle('acik',i===n-1));
+  Y.forEach((b,i)=>{b.classList.toggle('gecti',i+1<en);i===n-1?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current')});
+  if(odak){scrollTo(0,0);A[n-1].querySelector('h2').focus({preventScroll:true})}
 };
-document.querySelectorAll('[name=secim]').forEach(r=>{r.addEventListener('change',()=>uygula(r));if(r.checked&&r.value!=='0')uygula(r)});
+const git=n=>{if(n!==adres())location.hash='adim-'+n;else ac(n,true)};
+addEventListener('hashchange',()=>ac(adres()||1,true));
+Y.forEach((b,i)=>b.addEventListener('click',()=>git(i+1)));
 const eski=t=>{ // uygulama ici tarayicilar clipboard'u engelleyebilir
   const a=document.createElement('textarea');
   a.value=t;a.readOnly=true;a.style.cssText='position:fixed;top:0;left:0;opacity:0;font-size:16px';
@@ -180,21 +182,31 @@ const eski=t=>{ // uygulama ici tarayicilar clipboard'u engelleyebilir
   let ok=false;try{ok=document.execCommand('copy')}catch(e){}
   a.remove();return ok;
 };
-let zaman;
-const sevin=()=>{
-  clearTimeout(zaman);
-  dugmeler.forEach(b=>{b.classList.add('oldu');yaz(b,OLDU)});
-  $('durum').textContent=OLDU;zaman=setTimeout(sifirla,4000);
-};
-const kopyala=async()=>{
-  const t=pre.textContent;let ok=false;
-  try{await navigator.clipboard.writeText(t);ok=true}catch(e){ok=eski(t)}
-  if(ok)return sevin();
-  const s=getSelection(),r=document.createRange();r.selectNodeContents(pre);s.removeAllRanges();s.addRange(r);
-  pre.scrollIntoView({block:'start'});
-  dugmeler.forEach(b=>{b.classList.add('uzun');yaz(b,'Metni seçtim, Kopyala\'ya bas')});
-};
-dugmeler.forEach(b=>b.addEventListener('click',TUR==='kopya'?kopyala:sevin));
+const kopyala=async t=>{try{await navigator.clipboard.writeText(t);return true}catch(e){return eski(t)}};
+A.forEach((a,i)=>{
+  const t=a.querySelector('.tabela'),s=t.querySelector('span'),pre=a.querySelector('pre'),tekrar=a.querySelector('.tekrar'),ilk=s.textContent;
+  let mesgul=false;
+  const kop=async()=>{
+    if(mesgul)return;
+    t.classList.remove('uzun','zipla');
+    if(!await kopyala(pre.textContent)){ // son care: metni ac ve sec
+      const d=pre.closest('details'),r=document.createRange(),g=getSelection();d.open=true;r.selectNodeContents(pre);g.removeAllRanges();g.addRange(r);
+      pre.scrollIntoView({block:'start'});t.classList.add('uzun');s.textContent="Metni seçtim, Kopyala'ya bas";tekrar.hidden=false;t.dataset.hazir=1;return;
+    }
+    mesgul=true;void t.offsetWidth;t.classList.add('oldu','zipla');s.textContent=durum.textContent='Kopyalandı ✓';
+    setTimeout(()=>{mesgul=false;t.classList.remove('oldu','zipla');tekrar.hidden=false;durum.textContent='';
+      if(i<N-1){s.textContent='Sıradaki adım';t.dataset.hazir=1}else s.textContent=ilk},2600);
+  };
+  t.addEventListener('click',()=>{if(mesgul)return;pre&&!(t.dataset.hazir&&i<N-1)?kop():git(i+2)});
+  if(tekrar)tekrar.addEventListener('click',kop);
+  const g=a.querySelector('.geri');if(g)g.addEventListener('click',()=>git(i));
+  const l=a.querySelector('.gonder');if(l)l.addEventListener('click',async()=>{
+    const u=ADRES+'#adim-'+(i+1);
+    if(navigator.share)try{await navigator.share({title:document.title,url:u});return}catch(e){if(e.name==='AbortError')return}
+    l.textContent=await kopyala(u)?'Link kopyalandı ✓':u;
+  });
+});
+ac(adres()||Math.min(Math.max(en,1),N));
 }
 </script>
 </body>
