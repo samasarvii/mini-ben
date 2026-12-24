@@ -1,5 +1,5 @@
 # Kendi mini halini yap
 
-Beş adım, sırayla: https://samasarvii.github.io/mini-ben/
+Altı adım, sırayla: https://samasarvii.github.io/mini-ben/
 
-Üç prompt var: ilk ikisi ChatGPT için, üçüncüsü Claude Code için. [@tech.ai.stuff](https://www.instagram.com/tech.ai.stuff/)
+Dört prompt var: ilk ikisi ChatGPT için, son ikisi Claude Code için. [@tech.ai.stuff](https://www.instagram.com/tech.ai.stuff/)
